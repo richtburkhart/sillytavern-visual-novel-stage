@@ -1,0 +1,165 @@
+#st-lab-vn-stage {
+  position: fixed;
+  top: max(55px, env(safe-area-inset-top));
+  left: max(6vw, env(safe-area-inset-left));
+  right: max(6vw, env(safe-area-inset-right));
+  height: calc(60dvh - max(55px, env(safe-area-inset-top)));
+  max-height:var(--st-lab-stage-room, 0px);
+  overflow:hidden;
+  z-index: 60;
+  pointer-events: none;
+  display:flex;
+  justify-content:center;
+  align-items:end;
+  gap:2vw;
+}
+#st-lab-vn-stage[hidden],html:not(:has(body.waifuMode)) #st-lab-vn-stage {display:none!important;}
+#st-lab-vn-stage img {
+  display:block;
+  max-height:100%;
+  max-width:100%;
+  height:100%;
+  min-width:0;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 5px 17px #170c13ad);
+}
+#st-lab-vn-stage img.secondary {height:87%; max-width:46%; opacity:.86;}
+#st-lab-vn-stage:has(.secondary) img.active{max-width:50%;}
+html:has(body.waifuMode):has(#st-lab-vn-stage:not([hidden])) #expression-wrapper {visibility:hidden;}
+
+#st-lab-vn-beat {
+  position:fixed;
+  z-index:61;
+  /* ST transforms html, whose height can be zero. Establish a viewport-unit
+     anchor from its top, then raise the pane by its own measured height. */
+  top:calc(100dvh - var(--vn-bottom-gap, max(14px, env(safe-area-inset-bottom))));
+  left:max(12px, env(safe-area-inset-left));
+  right:max(12px, env(safe-area-inset-right));
+  transform:translateY(-100%);
+  box-sizing:border-box;
+  max-width:70rem;
+  margin-inline:auto;
+  color:white;
+  background:#191522f7;
+  border:1px solid #b399a7;
+  border-radius:.65rem;
+  padding:clamp(.9rem, 2vw, 1.35rem);
+  box-shadow:0 5px 32px #100913aa;
+}
+#st-lab-vn-beat[hidden] {display:none!important;}
+#st-lab-vn-beat .vn-beat-copy {min-height:clamp(4.5rem,11dvh,8rem);max-height:29dvh;overflow:auto;overflow-wrap:anywhere;font-size:clamp(1rem,2.7vw,1.25rem);line-height:1.5;user-select:text;-webkit-user-select:text;white-space:normal;}
+#st-lab-vn-beat .vn-beat-copy > :first-child {margin-top:0;}
+#st-lab-vn-beat nav {display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-top:.55rem;}
+#st-lab-vn-beat button {min-height:44px;min-width:44px;}
+html.st-lab-vn-stepping #nonQRFormItems {visibility:hidden;}
+html.st-lab-vn-stepping #chat {visibility:hidden;}
+/* Hide only the persistent VN sprite layer under app controls. The stage
+   lives beside body, so native z-index ordering alone cannot guard this. */
+html:has(
+  #shadow_select_chat_popup[style*="display: block"],
+  #shadow_popup:is([style*="display: block"],[style*="display: flex"]),
+  dialog[open],
+  .drawer-content.openDrawer,
+  #character_popup.open,
+  #floatingPrompt[style*="display: flex"],
+  #options:not([style*="display: none"]),
+  #extensionsMenu:not([style*="display: none"])
+ ) :is(#st-lab-vn-stage,#st-lab-vn-beat) {
+  display: none !important;
+}
+/* Quick Reply stays available through Full chat; do not leave chat obscured
+   when a native overlay is active. */
+html.st-lab-vn-stepping:has(dialog[open], .drawer-content.openDrawer, #shadow_select_chat_popup[style*="display: block"], #shadow_popup:is([style*="display: block"],[style*="display: flex"]), #character_popup.open, #floatingPrompt[style*="display: flex"], #options:not([style*="display: none"]), #extensionsMenu:not([style*="display: none"])) #chat {visibility:visible;}
+
+/* Only the explicitly matched beat portrait is shown while stepping. */
+html.st-lab-vn-stepping #expression-wrapper {visibility:hidden!important;}
+#st-lab-vn-beat nav button {
+  color:#fff!important;
+  background:#403052!important;
+  border:1px solid #cebbdf;
+  border-radius:.4rem;
+  padding-inline:.66rem;
+  font:inherit;
+}
+#st-lab-vn-beat nav button:hover:not(:disabled) {background:#523d68!important;}
+#st-lab-vn-beat nav button:focus-visible {outline:2px solid #fff;outline-offset:2px;}
+#st-lab-vn-beat nav button:disabled {
+  color:#e4dbea!important;
+  background:#322836!important;
+  border-color:#a08ca8;
+  opacity:1;
+}
+
+/* ST's formatted <q> already contains the authored curly quotes. */
+#st-lab-vn-beat .vn-beat-copy q::before,
+#st-lab-vn-beat .vn-beat-copy q::after {content:none!important;}
+#st-lab-vn-beat nav button {text-shadow:none!important;}
+/* Drop the empty glass frame, not the control bar or the actual draft. */
+html.st-lab-vn-stepping body.waifuMode :is(#sheld,#form_sheld,#send_form) {
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html.st-lab-vn-stepping #nonQRFormItems {position:absolute!important;pointer-events:none!important;}
+html.st-lab-vn-stepping #st-lab-latest {display:none!important;}
+html.st-lab-vn-stepping:has(#qr--bar:not([hidden]) .qr--button) #st-lab-vn-beat {
+  --vn-bottom-gap:max(64px, calc(env(safe-area-inset-bottom) + 48px));
+}
+@media (max-height:500px) {
+  #st-lab-vn-beat .vn-beat-copy {min-height:0;max-height:23dvh;}
+}
+
+/* Live Glimmer paints the vacant chat backing as a pseudo-element.
+   Memory Books' native boundary shortcut is hidden only in the stepped view. */
+html.st-lab-vn-stepping body.waifuMode #sheld::before {content:none!important;display:none!important;}
+html.st-lab-vn-stepping body.waifuMode #stmb-memory-boundary-jump {display:none!important;}
+
+/* Seat the sprite at the dialogue dock only while paragraph stepping. */
+html.st-lab-vn-stepping #st-lab-vn-stage {
+  height:calc(100dvh - max(55px, env(safe-area-inset-top)) - clamp(144px, 23dvh, 216px));
+}
+
+/* Hide only the unused native transcript rail during stepped presentation.
+   Do not affect its overflow behavior, QR panes, or passage text scrolling. */
+html.st-lab-vn-stepping body.waifuMode #chat {scrollbar-width:none;}
+html.st-lab-vn-stepping body.waifuMode #chat::-webkit-scrollbar {display:none;}
+
+/* Stable left/right stage slots. Only artwork and visual focus can change. */
+#st-lab-vn-stage.vn-pose-stage {
+  display:grid;
+  grid-template-columns:repeat(var(--st-vn-positions,2),minmax(0,1fr));
+  grid-template-rows:minmax(0,1fr);
+  align-items:stretch;
+  justify-content:stretch;
+  width:min(88vw,54rem);
+  margin-inline:auto;
+  gap:clamp(0px,2vw,24px);
+}
+#st-lab-vn-stage.vn-pose-stage[hidden] {display:none!important;}
+#st-lab-vn-stage .vn-cast-slot {
+  position:relative;
+  grid-row:1;
+  min-width:0;
+  min-height:0;
+  opacity:1;
+  transition: opacity 150ms ease;
+}
+#st-lab-vn-stage .vn-cast-slot.vn-cast-muted {opacity:.76;}
+#st-lab-vn-stage .vn-cast-slot img.vn-pose-image {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  object-position:center bottom;
+  opacity:0;
+  transition:opacity 175ms ease;
+}
+#st-lab-vn-stage .vn-cast-slot img.vn-pose-visible {opacity:1;}
+@media (prefers-reduced-motion: reduce) {
+  #st-lab-vn-stage .vn-cast-slot,
+  #st-lab-vn-stage .vn-cast-slot img.vn-pose-image {transition:none;}
+}
