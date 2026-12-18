@@ -1,0 +1,27 @@
+#st-lab-vn-stage {
+  position: fixed;
+  top: max(55px, env(safe-area-inset-top));
+  left: max(6vw, env(safe-area-inset-left));
+  right: max(6vw, env(safe-area-inset-right));
+  height: calc(60dvh - max(55px, env(safe-area-inset-top)));
+  z-index: 60;
+  pointer-events: none;
+  display:flex;
+  justify-content:center;
+  align-items:end;
+  gap:2vw;
+}
+#st-lab-vn-stage[hidden],html:not(:has(body.waifuMode)) #st-lab-vn-stage {display:none!important;}
+#st-lab-vn-stage img {
+  display:block;
+  max-height:100%;
+  max-width:100%;
+  height:100%;
+  min-width:0;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 5px 17px #170c13ad);
+}
+#st-lab-vn-stage img.secondary {height:87%; max-width:46%; opacity:.86;}
+#st-lab-vn-stage:has(.secondary) img.active{max-width:50%;}
+html:has(body.waifuMode):has(#st-lab-vn-stage:not([hidden])) #expression-wrapper {visibility:hidden;}
