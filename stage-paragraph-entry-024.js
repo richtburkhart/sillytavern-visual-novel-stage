@@ -196,7 +196,7 @@ function createStageReader(cast, max=2){
    if(gender)genders.set(name,gender);
    return {name,gender:genders.get(name)??null};
  }
- const cueActors=new Map(cast.map(a=>[a.name.replaceAll(' ','_'),new Set(Object.keys(a.poses??{}))]));
+ let cueActors;
  function cue(actions){if(nonPresentScene)return;for(const a of actions){const name=known.get(norm(a.id.replaceAll('_',' ')));if(!name)continue;
   if(a.op==='-'){leave(name);continue;}if(a.op==='+')enter(name);
   if(present.has(name)&&a.pose)present.set(name,a.pose); }fill();}
@@ -286,7 +286,7 @@ function createStageReader(cast, max=2){
    fill();
   }
  }
- return {read,cue,cueActors,frame(){
+ return {read,cue,get cueActors(){return cueActors??=new Map(cast.map(a=>[a.name.replaceAll(' ','_'),new Set(Object.keys(a.poses??{}))]));},frame(){
    return spots.flatMap((name,slot)=>{
     if(!name)return [];
     const a=byName.get(name),pose=present.get(name);
@@ -352,12 +352,17 @@ function paragraphStage() {
       // A swipe can reach context before the DOM rerenders. Hide rather than reading the old DOM.
       if(!prefix)return onStep({frames:[],key:revision,max},[]);
       const reader=createStageReader(cast,max);
-      function replay(blocks,r){
-        const cues=cueMode?selectedCues(r,reader.cueActors):[], lookup=new Map(cues.map(a=>[a.passage,a.actions]));
-        for(const [i,b] of blocks.entries()){reader.read(b,!cues.length);if(lookup.has(i))reader.cue(lookup.get(i));}
+      if(!cueMode){
+        for(const r of prior)for(const b of selectedBlocks(r))reader.read(b.text);
+        for(const b of prefix)reader.read(b);
+      }else{
+        function replay(blocks,r){
+          const cues=selectedCues(r,reader.cueActors), lookup=cues.length?new Map(cues.map(a=>[a.passage,a.actions])):null;
+          for(const [i,b] of blocks.entries()){reader.read(b,!lookup);if(lookup?.has(i))reader.cue(lookup.get(i));}
+        }
+        for(const r of prior)replay(selectedBlocks(r).map(b=>b.text),r);
+        replay(prefix,row);
       }
-      for(const r of prior)replay(selectedBlocks(r).map(b=>b.text),r);
-      replay(prefix,row);
       onStep({frames:reader.frame(),key:revision,max},prefix);
     };
     if(!valid||generating){blocks=[];paint();return;}
