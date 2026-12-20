@@ -1,0 +1,14 @@
+{
+  "scriptName": "VN passage cues — discard before saving",
+  "findRegex": "/(?:\\r?\\n)?[ \\t]*<!--[ \\t]*WVA\\b[^\\r\\n]*|(?:\\r?\\n)?[ \\t]*<(?:!(?:-(?:-(?:[wW](?:[vV][aA]?)?)?)?)?)?$(?![\\s\\S])/gi",
+  "replaceString": "",
+  "placement": [
+    2
+  ],
+  "trimStrings": [],
+  "substituteRegex": 0,
+  "markdownOnly": false,
+  "promptOnly": false,
+  "runOnEdit": false,
+  "disabled": false
+}
