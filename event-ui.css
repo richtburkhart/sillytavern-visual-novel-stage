@@ -1,4 +1,4 @@
-#st-lab-events, #st-event-dialog {
+:is(#st-lab-events,#st-lab-threads), :is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) {
   --evt-bg: #181b25;
   --evt-panel: #23293a;
   --evt-ink: #f7f8fd;
@@ -7,8 +7,8 @@
   --evt-hot: #f6d581;
   --evt-hot-ink: #201a0b;
 }
-#st-lab-events[hidden], #st-event-dialog [hidden] { display: none !important; }
-#st-lab-events {
+:is(#st-lab-events,#st-lab-threads)[hidden], :is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) [hidden] { display: none !important; }
+:is(#st-lab-events,#st-lab-threads) {
   border: 1px solid var(--evt-edge);
   border-radius: .55rem;
   background: var(--evt-panel);
@@ -19,7 +19,7 @@
   line-height: 1.25;
   white-space: nowrap;
 }
-#st-lab-events .st-event-badge {
+:is(#st-lab-events,#st-lab-threads) .st-event-badge {
   border-radius: 999px;
   background: var(--evt-hot);
   color: var(--evt-hot-ink);
@@ -28,7 +28,7 @@
   padding: .06em .38em;
   margin-inline-start: .32em;
 }
-#st-event-dialog {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) {
   box-sizing: border-box;
   padding: 0;
   margin: auto;
@@ -46,20 +46,20 @@
   overflow: auto;
   overscroll-behavior: contain;
 }
-#st-event-dialog::backdrop { background: rgba(8, 10, 17, .78); }
-#st-event-dialog .st-event-panel { padding: .9rem; }
-#st-event-dialog h2, #st-event-dialog h3, #st-event-dialog p { margin: 0; }
-#st-event-dialog h2 { font-size: 1.4rem; }
-#st-event-dialog h3 { font-size: 1.06rem; }
-#st-event-dialog ul { list-style: none; margin: 0; padding: 0; }
-#st-event-dialog .st-event-dialog-head, #st-event-dialog .st-event-card-head {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog)::backdrop { background: rgba(8, 10, 17, .78); }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-panel { padding: .9rem; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) h2, :is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) h3, :is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) p { margin: 0; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) h2 { font-size: 1.4rem; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) h3 { font-size: 1.06rem; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) ul { list-style: none; margin: 0; padding: 0; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-dialog-head, :is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-card-head {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: .4rem .8rem;
 }
-#st-event-dialog .st-event-dialog-head {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-dialog-head {
   position: sticky;
   z-index: 1;
   top: 0;
@@ -68,20 +68,20 @@
   background: var(--evt-bg);
   border-block-end: 1px solid #7985a3;
 }
-#st-event-dialog :is(.st-event-help, .st-event-notice, .st-event-clock, .st-event-status, .st-event-card-date, small) {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) :is(.st-event-help, .st-event-notice, .st-event-clock, .st-event-status, .st-event-card-date, small) {
   color: var(--evt-soft);
   font-size: .89rem;
 }
-#st-event-dialog .st-event-notice { padding: .32rem 0; }
-#st-event-dialog .st-event-live { color: var(--evt-hot); }
-#st-event-dialog .st-event-live:empty { display: none; }
-#st-event-dialog .st-event-body, #st-event-dialog .st-event-form { display: grid; gap: .72rem; }
-#st-event-dialog :is(.st-event-tabs, .st-event-card-actions, .st-event-form-actions, .st-event-transfers) {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-notice { padding: .32rem 0; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-live { color: var(--evt-hot); }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-live:empty { display: none; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-body, :is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-form { display: grid; gap: .72rem; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) :is(.st-event-tabs, .st-event-card-actions, .st-event-form-actions, .st-event-transfers) {
   display: flex;
   flex-wrap: wrap;
   gap: .45rem;
 }
-#st-event-dialog .st-event-action {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-action {
   appearance: none;
   border: 1px solid var(--evt-edge);
   border-radius: .48rem;
@@ -94,17 +94,17 @@
   min-block-size: 44px;
   cursor: pointer;
 }
-#st-event-dialog :is(.st-event-primary, [aria-pressed="true"]) {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) :is(.st-event-primary, [aria-pressed="true"]) {
   border-color: var(--evt-hot);
   background: var(--evt-hot);
   color: var(--evt-hot-ink);
 }
-#st-event-dialog .st-event-action:disabled { opacity: .62; cursor: not-allowed; }
-#st-event-dialog :focus-visible, #st-lab-events:focus-visible {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-action:disabled { opacity: .62; cursor: not-allowed; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) :focus-visible, :is(#st-lab-events,#st-lab-threads):focus-visible {
   outline: 2px solid #fff !important;
   outline-offset: 2px;
 }
-#st-event-dialog .st-event-card {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-card {
   background: var(--evt-panel);
   border: 1px solid #858fab;
   border-radius: .62rem;
@@ -114,17 +114,17 @@
   gap: .36rem;
   margin-block-end: .55rem;
 }
-#st-event-dialog .st-event-card-actions .st-event-action {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-card-actions .st-event-action {
   min-inline-size: 48px;
 }
-#st-event-dialog .st-event-card-description { white-space: pre-wrap; }
-#st-event-dialog .st-event-dates {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-card-description { white-space: pre-wrap; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-dates {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .7rem;
 }
-#st-event-dialog .st-event-field { display: grid; min-inline-size: 0; gap: .22rem; }
-#st-event-dialog :is(input:not([type=checkbox]), select, textarea) {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-field { display: grid; min-inline-size: 0; gap: .22rem; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) :is(input:not([type=checkbox]), select, textarea) {
   box-sizing: border-box;
   inline-size: 100%;
   min-inline-size: 0;
@@ -138,16 +138,18 @@
   font: inherit;
   font-size: max(1rem, 16px);
 }
-#st-event-dialog textarea { resize: vertical; }
-#st-event-dialog .st-event-toggle { display: flex; gap: .65rem; align-items: flex-start; }
-#st-event-dialog .st-event-toggle input {
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) textarea { resize: vertical; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-toggle { display: flex; gap: .65rem; align-items: flex-start; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-toggle input {
   flex: 0 0 auto; accent-color: var(--evt-hot);
   inline-size: 1.3rem; block-size: 1.3rem; margin: .11rem;
 }
-#st-event-dialog small { display: block; }
+:is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) small { display: block; }
 @media (max-width: 520px) {
-  #st-lab-events { min-height: 44px; }
-  #st-event-dialog { max-block-size: 94vh; max-block-size: 94dvh; }
-  #st-event-dialog .st-event-dates { grid-template-columns: minmax(0, 1fr); }
-  #st-event-dialog .st-event-panel { padding-block-end: max(.9rem, env(safe-area-inset-bottom)); }
+  :is(#st-lab-events,#st-lab-threads) { min-height: 44px; }
+  :is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) { max-block-size: 94vh; max-block-size: 94dvh; }
+  :is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-dates { grid-template-columns: minmax(0, 1fr); }
+  :is(#st-event-dialog,#st-server-event-dialog,#st-lab-threads-dialog) .st-event-panel { padding-block-end: max(.9rem, env(safe-area-inset-bottom)); }
 }
+
+#st-lab-threads-dialog label{display:grid;gap:.25rem;margin-block:.65rem;}
