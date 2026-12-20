@@ -100,15 +100,15 @@ function beatCast(beats, idx, cast, max) {
 }
 // Display-only, bounded, deterministic parsing. No inferred internal emotions.
 const visiblePoseRules=[
- ['suppressed-amusement', /^(?:(?:bites|biting) back (?:a|her|his) (?:smile|laugh|grin|chuckle)|(?:stifles|suppresses|swallows|hides) (?:a|her|his) (?:smile|laugh|grin|chuckle)|(?:tries|struggles) not to (?:smile|laugh|grin)|(?:presses|purses) (?:her|his|their) lips together (?:to keep from|to stop herself from|to stop himself from) (?:smiling|laughing)|(?:smothers|muffles) (?:a|her|his) (?:laugh|chuckle)|(?:her |his |their )?(?:mouth|lips) twitch(?:es)? (?:with|in) amusement)\b/iu],
- ['embarrassment', /^(?:blush(?:es|ing)?|flushes (?:pink|red|with embarrassment)|turns (?:pink|red)(?: at the ears| with embarrassment)|(?:her |his |their )?cheeks (?:flush| redden)|looks away,? (?:blushing|flushed)|(?:her |his |their )?(?:ears|face) (?:go|goes|turn|turns) (?:pink|red))\b/iu],
+ ['suppressed-amusement', /^(?:(?:bites|biting) back (?:a|her|his) (?:smile|laugh|grin|chuckle)|(?:stifles|suppresses|swallows|hides) (?:a|her|his) (?:smile|laugh|grin|chuckle)|(?:tries|struggles) not to (?:smile|laugh|grin)|(?:presses|purses) (?:her|his|their) lips together (?:to keep from|to stop herself from|to stop himself from) (?:smiling|laughing)|(?:smothers|muffles) (?:a|her|his) (?:laugh|chuckle)|(?:her |his |their )?(?:mouth|lips) twitch(?:es)? (?:with|in) amusement|(?:is )?press(?:es|ing) (?:her|his) lips together against (?:a|her|his) laugh)\b/iu],
+ ['embarrassment', /^(?:blush(?:es|ing)?|flushes (?:pink|red|with embarrassment)|turns (?:pink|red)(?: at the ears| with embarrassment)|(?:her |his |their )?cheeks (?:flush(?:es)?|redden(?:s)?)|looks away,? (?:blushing|flushed)|(?:her |his |their )?(?:ears|face) (?:go|goes|turn|turns) (?:pink|red))\b/iu],
  ['teasing', /^(?:grins (?:teasingly|mischievously|wickedly)|smiles (?:teasingly|mischievously)|arches (?:a|an|one|her|his) eyebrow (?:teasingly|mischievously)|winks|smirks)\b/iu],
  ['disapproval', /^(?:(?:crosses|folds) (?:her|his|their) arms|gives (?:you |him |her )?(?:an? |a look of )?(?:pointed |flat )?disapprov(?:al|ing look))\b/iu],
  ['annoyance', /^(?:rolls (?:her|his|their) eyes|scowls|glares|narrows (?:her|his|their) eyes)\b/iu],
  ['nervousness',/^(?:fidgets|wrings (?:her|his|their) hands|twists (?:her|his|their) hands|takes (?:a|an) unsteady breath)\b/iu],
- ['surprise',/^(?:startles|jolts|gasp(?:s)?|(?:her |his |their )?eyes widen|jerks back in surprise)\b/iu],
+ ['surprise',/^(?:startles|jolts|gasp(?:s)?|(?:her |his |their )?eyes widen(?:s)?|jerks back in surprise)\b/iu],
  ['confusion',/^(?:cocks (?:her|his|their) head|knits (?:her|his|their) brows|furrows (?:her|his|their) (?:brow|brows)|blinks in confusion)\b/iu],
- ['amusement',/^(?:chuckles|snorts (?:in|with) amusement|laughs|grins|smiles (?:in|with) amusement)\b/iu],
+ ['amusement',/^(?:chuckles|snorts (?:in|with) amusement|laughs|grins|smiles (?:in|with) amusement|grin (?:returns|widens)|gives (?:you|him|her|them) (?:a|an) (?:crooked|sideways|wry|quick) grin|(?:gives|lets out) (?:a|an) (?:soft|quiet|knowing|unsteady|short|small|startled)(?:,? (?:soft|quiet|knowing|unsteady|short|small|startled)){0,2} laugh)\b/iu],
  ['joy',/^(?:beams|brightens|breaks into (?:a|an) (?:bright|wide|radiant) smile|smiles warmly)\b/iu],
  ['sadness',/^(?:sobs|weeps|wipes (?:away )?(?:a|her|his|their) tears?|(?:her |his |their )?eyes fill with tears)\b/iu],
  ['neutral',/^(?:relaxes (?:her|his|their) face|returns to (?:a|an) neutral expression|lets (?:her|his|their) expression settle)\b/iu],
@@ -116,6 +116,15 @@ const visiblePoseRules=[
 const visiblyThere=/^(?:sits|settles|stands|leans|looks|turns|sets|places|takes|taps|steps (?:inside|into|closer|forward)|enters|arrives|joins|approaches|walks (?:in|into|over)|returns|comes (?:in|into|over)|moves (?:beside|closer)|faces|holds|shakes|nods|glances|raises|lowers|lifts|gestures|reaches|pulls|pushes|opens|closes|rests)\b/iu;
 const clearlyLeaves=/^(?:exits|leaves)(?:\s*[.!?]?(?:$)|\s+(?:the (?:room|hall|hallway|grand hall|archives|covered walk|cloisters|courtyard|chamber|library|scene|table|classroom|corridor)|through the (?:door|archway))\b)|^(?:walks|steps|heads|slips|hurries|storms|stalks) out(?:\s*[.!?]?(?:$)|\s+(?:of the (?:room|hall|grand hall|archives|library|courtyard|chamber|classroom|corridor)|through the (?:door|archway))\b)|^disappears (?:through (?:the |a )?(?:door|archway)|around the corner)\b/iu;
 const gloss=/\b(?:says|said|asks|asked|mentions|mentioned|imagin(?:es|ed)|recalls|recalled|remembers|remembered|heard that|hopes|wishes|thinks|thinks of|how|if|would|might|as though|as if|looks like|could see)(?:\s+that)?\s*$/iu;
+// Keep a single recent reference, and drop it when another person could be meant.
+// This is deliberately not a coreference engine: no guesses from a name's gender,
+// inferred emotions, or offstage dialogue.
+const notCurrent=/\b(?:did not|didn't|does not|doesn't|do not|don't|never|neither|not|no longer|almost|nearly|would|might|could|should|may|used to|formerly|yesterday|last night|earlier that day|for a moment you|seem(?:s|ed)? to|appear(?:s|ed)? to|pretend(?:s|ed)? to|imagines?|imagined|remembers?|remembered|recalls?|recalled|if|whether|according to|as though|as if|looks like)\b/iu;
+const figurative=/\b(?:grins? and bears? it|(?:eyes|face|cheeks) (?:widen|flush|redden) (?:in|on|within) (?:your|his|her|their) (?:memory|mind)|laughs? (?:it off in theory|in [\w' ]{0,30}face))\b/iu;
+const linkedGesture=/^(?:grinning|laughing|chuckling|blushing|scowling)(?=\b)/iu;
+const directPoseTail= /^(?:(?:still|visibly|quietly|briefly|slightly|slowly|then|immediately|finally|openly|involuntarily)\s+)*/iu;
+const tagVerb='(?:says|said|asks|asked|replies|replied|answers|answered|murmurs|whispers|adds|said softly|mutters|offers|retorts|calls)';
+const authoredQuote=/"[^"\n]*"|‘[^\n]*?’(?![\p{L}])|(?<=^|[:\s])'[^'\n]+'(?![\p{L}])/gu;
 function posePlain(s){
  return String(s??'').normalize('NFKC').replace(/^[\t ]*[>#]+[\t ]*/gm,'')
   .replace(/\*\*|__|(?<!\w)[*_]|[*_](?!\w)/gu,'').replace(/[“”]/g,'"').trim();
@@ -154,24 +163,49 @@ function createStageReader(cast, max=2){
  }
  const byName = new Map(cast.map(x=>[x.name,x]));
  const alias = [...known.keys()].sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&')).join('|');
- const subject = alias&&new RegExp('(?<![\\p{L}\\p{N}])('+alias+')(?=[\\s’\'«]|$)(?:[’\']s\\s+|\\s+)', 'giu');
+ const pronoun='he|she|his|her';
+ const anyName=alias&&new RegExp('(?<![\\p{L}\\p{N}])('+alias+')(?![\\p{L}\\p{N}])','giu');
+ const subject=alias&&new RegExp("^(?:(?:and|but|while|then|before|after|as|yet)\\s+)*(?:(?:$ALIAS)|(?:$PRONOUN))(?=['’\\s]|$)".replace('$ALIAS','('+alias+')').replace('$PRONOUN','('+pronoun+')'),'iu');
+ const inverseTag=alias&&new RegExp('^'+tagVerb+'\\s+('+alias+'|he|she)\\b','iu');
+ const forwardTag=new RegExp('^'+tagVerb+'\\b','iu');
+ const bodyPart=/^(?:(?:pink|pale|tanned)\s+)?(?:mouth|lips|cheeks|ears|face|eyes|grin|brows|eyebrows)\b/iu;
  let where=null, present=new Map(), spots=Array(max).fill(null), speaker=null;
- function clear(){present.clear();spots=Array(max).fill(null);speaker=null;}
+ let last=null, nonPresentScene=false;
+ function clear(){present.clear();spots=Array(max).fill(null);speaker=null;last=null;}
  function enter(name){if(!name||present.has(name))return;present.set(name,'neutral');fill();}
  function fill(){for(const n of present.keys()){if(spots.includes(n))continue;const slot=spots.indexOf(null);if(slot===-1)break;spots[slot]=n;}}
- function leave(name){present.delete(name);spots=spots.map(n=>n===name?null:n);if(speaker===name)speaker=null;}
+ function leave(name){present.delete(name);spots=spots.map(n=>n===name?null:n);if(speaker===name)speaker=null;if(last?.name===name)last=null;}
  function speak(name){enter(name);speaker=name;if(!spots.includes(name))spots[max-1]=name;}
- function assign(name,pose){if(pose)present.set(name,pose);}
+ function resolve(word, ref){
+   const named=known.get(norm(word));
+   if(named)return named;
+   const male=/^h(?:e|is)$/i.test(word), female=/^(?:she|her)$/i.test(word);
+   if(!ref||!(male||female))return null;
+   // Learned only from explicit, locally attached prose such as “Eli folds his arms.”
+   return ref.gender && ref.gender!==(male?'he':'she') ? null : ref.name;
+ }
+ const possessiveGender=tail=>tail.match(/^(?:[\p{L}]+\s+){0,2}(his|her)\s+(?:own\s+)?(?:arms|eyes|face|cheeks|hands|head|brows?|mouth|lips|ears|expression)\b/iu)?.[1]?.toLowerCase();
+ const genders=new Map();
+ function reference(name,word,tail=''){
+   const gender=/^(he|his)$/i.test(word)?'he':/^(she|her)$/i.test(word)?'she':({his:'he',her:'she'})[possessiveGender(tail)];
+   if(gender)genders.set(name,gender);
+   return {name,gender:genders.get(name)??null};
+ }
  function read(passage){
   speaker=null;
-  for(const line of posePlain(passage).split('\n')){
+  if(/^\s*>/.test(passage))return; // Blockquotes are not staged as current action.
+  for(let line of posePlain(passage).split('\n')){
    if(!line.trim())continue;
    const h=line.match(/^\s*(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s.*?\s\|\s(.+)$/iu);
-   if(h){const place=norm(h[1]).replace(/[.\s]+$/u,'').replace(/\s*>\s*/g,' > ');if(where!==place){clear();where=place;}continue;}
+   if(h){const place=norm(h[1]).replace(/[.\s]+$/u,'').replace(/\s*>\s*/g,' > ');nonPresentScene=false;if(where!==place){clear();where=place;}continue;}
+   if(/^\s*(?:flashback|flash-forward|hypothetical|recollection)\s*:\s*$/iu.test(line)){nonPresentScene=true;last=null;continue;}
+   if(/^\s*(?:back to the present|present day|current scene)\s*:?\s*$/iu.test(line)){nonPresentScene=false;last=null;continue;}
+   if(nonPresentScene||/^\s*(?:flashback|flash-forward|hypothetical|recollection)\s*:/iu.test(line)){last=null;continue;}
    const cut=line.match(/^\s*(?:scene|location|cut to|meanwhile|elsewhere)\s*:\s*(.*?)$/iu);
    if(cut){clear();where=cut[1]?norm(cut[1]):null;continue;}
    const cue=line.match(metadata);
    if(cue){
+     last=null;
      const names=cue[2].split(/[,;]/).map(x=>known.get(norm(x))).filter(Boolean);
      const kind=cue[1].toLowerCase();
      if(kind==='stage present'){for(const n of present.keys())if(!names.includes(n))leave(n);}
@@ -179,22 +213,65 @@ function createStageReader(cast, max=2){
      else for(const n of names)enter(n);
      fill();continue;
    }
-   const clean=line.replace(/"[^"\n]*"|‘[^\n]*?’(?![\p{L}])|(?<=:\s{0,6})'[^\n]*?'(?![\p{L}])/gu,x=>' '.repeat(x.length));
-   const dialogueMatch=line.match(dialogue);
-   const lead=dialogueMatch&&known.get(norm(dialogueMatch[1]||dialogueMatch[2]||dialogueMatch[3]));
-   if(lead&&!remoteBeat.test(clean))speak(lead);
    if(!subject)continue;
-   const matches=[...clean.matchAll(subject)];
-   for(let i=0;i<matches.length;i++){
-     const m=matches[i], name=known.get(norm(m[1]));
-     // Only named subjects in present action, not quoted/conditional/reported action.
-     const sentence=clean.slice(0,m.index).split(/[.!?;]/).at(-1)??'';
-     if(gloss.test(sentence)||/\b(?:if|whether|imagines?|remember(?:s|ed)?|recalled|said that|asked whether|as if|as though|according to)\b/iu.test(sentence)||remoteBeat.test(sentence))continue;
-     const tail=clean.slice(m.index+m[0].length,matches[i+1]?.index??clean.length).trimStart();
-     if(/^(?:currently\s+)?(?:does not|doesn't|did not|didn't|never|neither|had|used to|would|might|could|almost|seems to|appears to)\b/iu.test(tail)||remoteBeat.test(tail))continue;
-     if(clearlyLeaves.test(tail.replace(/\s+and\s*$/iu,'').trim())){leave(name);continue;}
+   // Wyvern exports may prefix action prose with a contribution label;
+   // do not count the label alone as visible speech unless a quote follows.
+   if(/^\[[^:\]\n]+:[^\]\n]+\]$/.test(line))continue;
+   const contribution=line.match(/^=>\s*([^:\n]+)\s*:\s*/u);
+   if(contribution&&!dialogue.test(line))line=line.slice(contribution[0].length).replace(/^\[[^:\]\n]+:[^\]\n]+\]\s*/u,'');
+   const label=line.match(dialogue);
+   const lead=label&&known.get(norm(label[1]||label[2]||label[3]));
+   const quotes=[...line.matchAll(authoredQuote)];
+   const masked=line.replace(authoredQuote,x=>' '.repeat(x.length));
+   if(label)last=null; // An unknown label is not permission to carry a prior speaker forward.
+   if(lead&&!remoteBeat.test(masked)){speak(lead);last=reference(lead,lead);}
+   // Remove the label but remember the quote boundary for “...,” Eli says.
+   const clean=label?masked.slice(masked.indexOf(':')+1):masked;
+   if(!clean.trim()){if(!lead&&(!quoted||remoteBeat.test(masked)))last=null;continue;}
+   const quoted=quotes.length>0;
+   for(const sentence of clean.split(/(?<=[.!?])\s+|;/u)){
+    const trimmed=sentence.trim().replace(/^[,—–]+\s*/u,'').replace(/\bgrins? and bears? it\b/giu,'endures it');
+    if(!trimmed)continue;
+    const nonCurrent=/^(?:if|suppose|imagine|remember(?:ing)?|in (?:the past|your memory|a flashback)|yesterday|last night|earlier)\b/iu.test(trimmed);
+    let embedded=false;
+    const clauses=trimmed.split(/,\s*|\s+[—–]\s+|\s+(?=(?:and|but|while|then|yet)\s+)/iu);
+    let current=last, latest=null;
+    const mentions=new Set([...trimmed.matchAll(anyName)].map(m=>known.get(norm(m[1]))));
+    // Names from multiple people in a sentence are not a safe antecedent for the next sentence.
+    for(let j=0;j<clauses.length;j++){
+     const clause=clauses[j].trim();
+     if(!clause)continue;
+     let m=clause.match(subject), actor=null, tail=clause, implicit=false;
+     const inv=quoted&&clause.match(inverseTag);
+     if(inv&&!nonCurrent&&!embedded&&!notCurrent.test(clause)&&!remoteBeat.test(trimmed)){
+       actor=resolve(inv[1],current);
+       if(actor){speak(actor);current=latest=reference(actor,inv[1]);}
+       continue;
+     }
+     const presentClause=!nonCurrent&&!embedded&&!notCurrent.test(clause)&&!remoteBeat.test(trimmed);
+     if(/\b(?:imagines?|imagined|remembers?|remembered|recalls?|recalled|as if|as though|pretends?)\b/iu.test(clause))embedded=true;
+     if(m){
+       tail=clause.slice(m[0].length).trimStart().replace(/^['’]s\s+/iu,'');
+       const word=m[1]||m[2], named=Boolean(m[1]);
+       // An object of another character's action is never treated as a new actor.
+       const guardedRef=j===0||mentions.size<=1 ? current : null;
+       actor=resolve(word,named?null:guardedRef);
+       if(!actor || (/^(his|her)$/iu.test(word)&&!bodyPart.test(tail))){current=null;continue;}
+       if(presentClause){current=latest=reference(actor,word,tail);}else current=latest=null;
+     } else if(current && j>0 && (/^(?:(?:and|but|then|yet)\s+)/iu.test(clause)||linkedGesture.test(clause))&&mentions.size<=1){
+       actor=current.name;implicit=true;tail=clause.replace(/^(?:and|but|then|yet)\s+/iu,'');
+     } else if(j===0){current=latest=null;}
+     if(!actor||!presentClause||figurative.test(tail))continue;
+     tail=tail.replace(directPoseTail,'');
+     if(implicit)tail=tail.replace(linkedGesture,word=>({grinning:'grins',laughing:'laughs',chuckling:'chuckles',blushing:'blushes',scowling:'scowls'})[word.toLowerCase()]);
+     if(quoted&&forwardTag.test(tail)){speak(actor);continue;}
+     if(clearlyLeaves.test(tail.replace(/\s+and\s*$/iu,'').trim())){leave(actor);current=latest=null;continue;}
      const pose=visiblePoseRules.find(([,rule])=>rule.test(tail))?.[0];
-     if(pose||visiblyThere.test(tail)){enter(name);assign(name,pose);}
+     if(pose||(!implicit&&visiblyThere.test(tail))){enter(actor);if(pose)present.set(actor,pose);}
+    }
+    // An untagged quotation is not evidence of a new speaker, and clears no stage pose.
+    const otherPerson=/\b(?:him|them|someone|another (?:student|person)|(?:the|a) (?:boy|girl|woman|man|student|professor))\b|\bher\s*[.!?]?$/iu.test(trimmed);
+    last=latest&&present.has(latest.name)&&mentions.size<2&&!otherPerson&&!nonCurrent ? latest : null;
    }
    fill();
   }
@@ -522,6 +599,7 @@ function drawFrames({frames,key,max}){
       record.host.append(target);
       record.current=target;
       if(!old){target.classList.add('vn-pose-visible');return;}
+      void target.offsetWidth;
       requestAnimationFrame(()=>{
         if(record.current!==target||!record.host.isConnected)return;
         target.classList.add('vn-pose-visible');
