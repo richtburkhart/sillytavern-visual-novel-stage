@@ -1,9 +1,9 @@
 {
   "display_name": "ST Lab: Visual Novel Stage",
   "loading_order": 135,
-  "js": "stage-paragraph-entry-021.js",
-  "css": "stage-paragraph-style-020.css",
+  "js": "stage-paragraph-entry-022.js",
+  "css": "stage-paragraph-style-022.css",
   "author": "ST Lab",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "minimum_client_version": "1.19.0"
 }
