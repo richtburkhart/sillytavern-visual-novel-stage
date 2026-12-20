@@ -1,0 +1,14 @@
+{
+  "scriptName": "VN cue footer — discard before saving",
+  "findRegex": "/(?:\\r?\\n){2}[ \\t]*<(?:!(?:-(?:-(?:[wW](?:[vV]1?)?)?)?)?)?$|(?:\\r?\\n){2}[ \\t]*<!--[ \\t]*WV1\\b[^\\r\\n]*(?:\\r?\\n[ \\t]*)*$(?![\\s\\S])|<!--[ \\t]*WV1\\b[^\\r\\n]*(?:\\r?\\n|$)/gi",
+  "replaceString": "",
+  "placement": [
+    2
+  ],
+  "trimStrings": [],
+  "substituteRegex": 0,
+  "markdownOnly": false,
+  "promptOnly": false,
+  "runOnEdit": false,
+  "disabled": false
+}
