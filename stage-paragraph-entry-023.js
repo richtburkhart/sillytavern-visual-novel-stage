@@ -1,5 +1,5 @@
 import { validateCalendar } from './scene-calendar.js';
-import { validateAcademyConfig } from './academy-events.mjs';
+import { validateAcademyConfig } from './academy-events-023.mjs';
 import { makeEvents } from './event-adapter-023.mjs';
 import { compileSceneBackgrounds, latestVisualHeader, sceneBackgroundCandidates, sceneBackdrop } from './scene-backgrounds.mjs';
 const nameKey=x=>x.trim().normalize('NFKC').toLocaleLowerCase('en-US');
