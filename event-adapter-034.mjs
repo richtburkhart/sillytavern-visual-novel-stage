@@ -71,8 +71,10 @@ export function makeEvents({ctx,getScope,displayScene,inferWeather,sceneRows,isB
   const useMobileDock=mobileDock.matches && dock?.matches('#qr--bar > .qr--buttons') && dock.querySelector(':scope > #st-lab-director-note') && dock.querySelector(':scope > #st-lab-lore');
   if(vn&&!useMobileDock){const nav=pane.querySelector('nav');if(nav&&ui.button.parentElement!==nav)nav.append(ui.button);}
   else {
+   const qaDock=!dock&&scope()?.setting.threadAnalysisProfile?document.querySelector('#leftSendForm'):null;
    if(dock&&ui.button.previousElementSibling!==anchor)anchor.after(ui.button);
-   else if(check&&!dock)ui.button.remove();
+   else if(qaDock&&ui.button.parentElement!==qaDock)qaDock.append(ui.button);
+   else if(check&&!dock&&!qaDock)ui.button.remove();
   }
   if(ui.button.isConnected&&threads.button.previousElementSibling!==ui.button)ui.button.after(threads.button);
  }
