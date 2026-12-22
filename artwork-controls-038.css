@@ -1,0 +1,6 @@
+.st-artwork-tabs,.st-artwork-footer{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;}
+.st-artwork-tabs button[aria-pressed="true"]{outline:2px solid #f7f8fd;font-weight:700;}
+.st-artwork-actor{margin:.7rem 0;padding:.6rem;border:1px solid #a2adc9;border-radius:.55rem;}
+.st-artwork-actor h3{font-size:1.05rem;margin:0 0 .4rem;}
+#st-lab-artwork-dialog button:disabled{opacity:.5;cursor:not-allowed;}
+.st-artwork-footer{position:sticky;bottom:0;padding:.35rem .1rem max(.25rem,env(safe-area-inset-bottom));background:#181b25;}
